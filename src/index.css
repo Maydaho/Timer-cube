@@ -1,0 +1,303 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --ot-bg: #16090e;
+  --ot-surface: #210e15;
+  --ot-surface-muted: #2d141e;
+  --ot-border: #44202e;
+  --ot-text: #f8efe8;
+  --ot-text-muted: #c7aeb5;
+  --ot-text-subtle: #a98b93;
+  --ot-accent: #e0a96d;
+  --ot-accent-hover: #ebb983;
+  --ot-accent-fg: #1b0b08;
+  --ot-accent-soft: color-mix(in srgb, var(--ot-accent) 16%, transparent);
+  --ot-ready: #5dd39e;
+  --ot-hold: #f2b866;
+  --ot-danger: #f27878;
+
+  /* Live Studio customization tokens */
+  --ot-ui-font: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --ot-timer-font: "Oxanium", ui-sans-serif, system-ui, sans-serif;
+  --ot-radius: 16px;
+  --ot-radius-sm: 10px;
+  --ot-glow-opacity: 0.22;
+  --ot-panel-opacity: 0.74;
+}
+
+html,
+body {
+  background-color: var(--ot-bg);
+  color: var(--ot-text);
+  font-family: var(--ot-ui-font);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+.dark body {
+  letter-spacing: 0.005em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ot-accent);
+  outline-offset: 2px;
+}
+
+/* Signature OctaTimer surfaces driven by user Surface Style & live translucency */
+.ot-panel {
+  background-color: color-mix(
+    in srgb,
+    var(--ot-surface) calc(var(--ot-panel-opacity) * 100%),
+    transparent
+  );
+  border-radius: var(--ot-radius);
+  border: 1px solid color-mix(in srgb, var(--ot-border) 88%, transparent);
+  transition: background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+}
+
+[data-surface="elevated"] .ot-panel {
+  border-color: color-mix(in srgb, var(--ot-border) 68%, transparent);
+  box-shadow:
+    0 14px 36px -18px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 color-mix(in srgb, var(--ot-text) 8%, transparent);
+}
+
+[data-surface="borderless"] .ot-panel {
+  border-color: transparent;
+  background-color: color-mix(
+    in srgb,
+    var(--ot-surface) calc(var(--ot-panel-opacity) * 92%),
+    transparent
+  );
+}
+
+/* PlayStation 5–inspired volumetric corner ambient light driven by user theme colors */
+.ot-canvas-backdrop {
+  position: relative;
+  background-color: var(--ot-bg);
+}
+
+.ot-ps5-light {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    /* Primary concentrated corner source (top-left) */
+    radial-gradient(
+      920px 680px at -4% -6%,
+      color-mix(in srgb, var(--ot-accent) calc(var(--ot-glow-opacity) * 145% + 10%), transparent) 0%,
+      color-mix(in srgb, var(--ot-accent) calc(var(--ot-glow-opacity) * 70% + 4%), transparent) 28%,
+      transparent 68%
+    ),
+    /* Broad diagonal atmospheric wash sweeping behind the cube */
+    radial-gradient(
+      1180px 840px at 14% 12%,
+      color-mix(in srgb, var(--ot-ready) calc(var(--ot-glow-opacity) * 42%), transparent) 0%,
+      color-mix(in srgb, var(--ot-accent) calc(var(--ot-glow-opacity) * 32%), transparent) 38%,
+      transparent 72%
+    ),
+    /* Deep subtle counter-corner warmth */
+    radial-gradient(
+      960px 720px at 105% 108%,
+      color-mix(in srgb, var(--ot-surface-muted) 68%, transparent) 0%,
+      transparent 65%
+    );
+  transition: background 320ms ease, opacity 280ms ease, transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.ot-canvas-backdrop[data-motif="clean"] .ot-ps5-light {
+  opacity: 0.45;
+}
+
+.ot-canvas-backdrop[data-motif="weave"]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--ot-text) 3.8%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--ot-text) 3.8%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse 85% 75% at 22% 18%, black 10%, transparent 80%);
+}
+
+/* Soft PS5 volumetric corner beam sweep */
+.ot-ps5-ray {
+  position: fixed;
+  top: -18vh;
+  left: -12vw;
+  width: 78vw;
+  height: 78vh;
+  pointer-events: none;
+  z-index: 0;
+  background: conic-gradient(
+    from 118deg at 12% 12%,
+    transparent 0deg,
+    color-mix(in srgb, var(--ot-accent) calc(var(--ot-glow-opacity) * 58%), transparent) 14deg,
+    color-mix(in srgb, var(--ot-text) calc(var(--ot-glow-opacity) * 18%), transparent) 24deg,
+    color-mix(in srgb, var(--ot-accent) calc(var(--ot-glow-opacity) * 28%), transparent) 36deg,
+    transparent 56deg
+  );
+  filter: blur(36px);
+  opacity: 0.85;
+  transform-origin: 12% 12%;
+  animation: ot-ps5-breathe 18s ease-in-out infinite;
+}
+
+@keyframes ot-ps5-breathe {
+  0%, 100% {
+    opacity: 0.72;
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    opacity: 0.96;
+    transform: rotate(2.2deg) scale(1.04);
+  }
+}
+
+/* Slow luminous corner dust motes echoing PS5 ambient particles */
+@keyframes ot-mote-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.16;
+  }
+  50% {
+    transform: translate3d(10px, -12px, 0);
+    opacity: 0.62;
+  }
+}
+
+.ot-mote {
+  animation: ot-mote-float var(--mote-dur, 14s) ease-in-out infinite;
+  animation-delay: var(--mote-delay, 0s);
+}
+
+/* Subtle geometric breath on the signature centerpiece */
+@keyframes ot-facet-drift {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: rotate(2.5deg) scale(1.025);
+    opacity: 1;
+  }
+}
+
+.ot-facet-alive {
+  animation: ot-facet-drift 14s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* Clean scrollbars inside compact timer widgets */
+.ot-thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ot-border) transparent;
+}
+.ot-thin-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.ot-thin-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--ot-border);
+  border-radius: 999px;
+}
+
+/* Custom sleek range sliders tuned to active accent */
+.ot-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--ot-surface-muted);
+  border: 1px solid var(--ot-border);
+  cursor: pointer;
+}
+
+.ot-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 16px;
+  width: 16px;
+  border-radius: 999px;
+  background: var(--ot-accent);
+  border: 2px solid var(--ot-surface);
+  transition: transform 140ms ease;
+}
+
+.ot-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.14);
+}
+
+.ot-slider::-moz-range-thumb {
+  height: 16px;
+  width: 16px;
+  border-radius: 999px;
+  background: var(--ot-accent);
+  border: 2px solid var(--ot-surface);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ot-ps5-ray,
+  .ot-mote,
+  .ot-facet-alive {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+[data-reduced-motion="true"] .ot-ps5-ray,
+[data-reduced-motion="true"] .ot-mote,
+[data-reduced-motion="true"] .ot-facet-alive {
+  animation: none !important;
+}
+
+[data-reduced-motion="true"] *,
+[data-reduced-motion="true"] *::before,
+[data-reduced-motion="true"] *::after {
+  transition-duration: 0.01ms !important;
+}
+
+.font-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 0.625rem 1rem;
+  background: var(--ot-accent);
+  color: var(--ot-accent-fg);
+  font-weight: 600;
+  border-radius: 0.5rem;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}

@@ -1,0 +1,6 @@
+{
+  "name": "OctaTimer",
+  "description": "Precision 3x3 and FTO speedcubing timer, analytics suite, Bencisco algorithm trainer, and interactive 3D virtual octahedron with cloud sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
